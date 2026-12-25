@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Demo Software</title>
+<link rel="preconnect" href="https://szreaxwwbslcftntdont.supabase.co" crossorigin>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;
+    padding:18px;background:#e6eaf5;color:#1b1e2b;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .card{width:min(420px,100%);background:#fffef9;border:2.5px solid #243b8f;border-radius:14px;
+    padding:26px 22px 22px;text-align:center;box-shadow:0 8px 28px rgba(24,42,107,.16)}
+  .logo{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:#243b8f;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  h1{margin:0;color:#c1271b;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.1}
+  .member{margin:6px 0 4px;color:#243b8f;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+  .sub{margin:8px 0 14px;color:#5b6072;font-size:15px;line-height:1.45}
+  .error{display:none;margin:0 0 12px;padding:10px;border-radius:10px;background:#fdecea;color:#8f1d14;
+    font-size:14px;font-weight:700;line-height:1.4}
+  .error.show{display:block}
+  label{display:block;text-align:left;font-weight:800;margin:0 0 6px}
+  .row{display:flex;gap:8px}
+  input{flex:1 1 auto;min-width:0;min-height:50px;padding:10px 12px;border:1.5px solid #c9cfe4;
+    border-radius:10px;font-size:16px;background:#fff;color:#1b1e2b}
+  .show{flex:0 0 auto;min-height:50px;padding:0 14px;border:1.5px solid #c9cfe4;border-radius:10px;
+    background:#e8ecf9;color:#182a6b;font-size:15px;font-weight:800}
+  .unlock{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:10px;background:#c1271b;
+    color:#fff;font-size:17px;font-weight:900}
+  .unlock:disabled{opacity:.65}
+</style>
+</head>
+<body>
+<form class="card" id="lockForm" autocomplete="off">
+  <div class="logo" aria-hidden="true">D</div>
+  <h1>DEMO PLATE DEPO</h1>
+  <div class="member">Online Member Login</div>
+  <p class="sub">Aa online demo fakt tran member mate chhe.<br>Password nakho etle khulse.</p>
+  <p class="error" id="lockError" role="alert" aria-live="polite"></p>
+  <label for="lockPass">Password</label>
+  <div class="row">
+    <input id="lockPass" type="password" placeholder="Enter password"
+      autocomplete="current-password" autocapitalize="none" autocorrect="off"
+      spellcheck="false" aria-describedby="lockError">
+    <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
+  </div>
+  <button class="unlock" type="submit" id="lockBtn">Unlock</button>
+</form>
+<script>
+"use strict";
+var SUPABASE_URL = "https://szreaxwwbslcftntdont.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_F80JuDemePKuoCFEVAI_eA_AdrOSdoJ";
+var MEMBER_EMAIL = "demomembers@ngplatedepo.local";
+var DEVICE_KEY = "demo-device-id-v1";
+var busy = false, failures = 0, cooldownUntil = 0;
+function $(id){ return document.getElementById(id); }
+function showError(msg){
+  var el = $("lockError");
+  el.textContent = msg;
+  el.classList.add("show");
+}
+function clearPassword(){
+  var el = $("lockPass");
+  el.value = "";
+  el.type = "password";
+  $("lockShow").textContent = "Show";
+}
+function newDeviceId(){
+  try{
+    if(window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  }catch(e){}
+  return "dev-" + Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+}
+var fallbackDeviceId = "";
+function deviceId(){
+  try{
+    var saved = localStorage.getItem(DEVICE_KEY);
+    if(saved && /^[A-Za-z0-9-]{16,80}$/.test(saved)) return saved;
+    var fresh = newDeviceId();
+    localStorage.setItem(DEVICE_KEY, fresh);
+    return fresh;
+  }catch(e){
+    if(!fallbackDeviceId) fallbackDeviceId = newDeviceId();
+    return fallbackDeviceId;
+  }
+}
+function fetchWithTimeout(url, options, timeoutMs){
+  options = options || {};
+  options.credentials = "omit";
+  options.referrerPolicy = "no-referrer";
+  options.cache = "no-store";
+  if(typeof AbortController === "undefined") return fetch(url, options);
+  var ctrl = new AbortController();
+  options.signal = ctrl.signal;
+  var timer = setTimeout(function(){ ctrl.abort(); }, timeoutMs || 20000);
+  return fetch(url, options).then(function(res){
+    clearTimeout(timer); return res;
+  }, function(err){
+    clearTimeout(timer); throw err;
+  });
+}
+function headers(token){
+  var h = { "apikey": SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" };
+  if(token) h["Authorization"] = "Bearer " + token;
+  return h;
+}
+function logout(token){
+  if(!token) return;
+  fetchWithTimeout(SUPABASE_URL + "/auth/v1/logout", {
+    method:"POST", headers:headers(token)
+  }, 5000).catch(function(){});
+}
+function signIn(password){
+  return fetchWithTimeout(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+    method:"POST",
+    headers:headers(null),
+    body:JSON.stringify({ email:MEMBER_EMAIL, password:password })
+  }, 20000).then(function(res){
+    return res.text().then(function(text){
+      var j = null;
+      try{ j = JSON.parse(text || "{}"); }catch(e){}
+      if(res.status === 429){
+        var e1 = new Error("Bau badha prayas thaya. Thodi var pachhi fari try karo.");
+        e1.noCooldown = true;
+        throw e1;
+      }
+      if(!res.ok || !j || !j.access_token){
+        var msg = String((j && (j.error_description || j.msg || j.message || j.error)) || "");
+        if(res.status === 400 && /invalid login credentials/i.test(msg))
+          throw new Error("Wrong password. Try again.");
+        throw new Error("Online sign-in failed. Check internet and try again.");
+      }
+      return j;
+    });
+  });
+}
+function claimDevice(token, dev){
+  return fetchWithTimeout(SUPABASE_URL + "/rest/v1/rpc/demo_claim_device", {
+    method:"POST",
+    headers:headers(token),
+    body:JSON.stringify({ p_device:dev })
+  }, 20000).then(function(res){
+    return res.text().then(function(text){
+      var j = null;
+      try{ j = text ? JSON.parse(text) : null; }catch(e){}
+      if(res.ok && j && j.ok === true) return j;
+      var err;
+      if(j && j.ok === false && j.reason === "device_limit")
+        err = new Error("Aa demo fakt 3 phone mate chhe. Chotha phone ma nahi khule.");
+      else
+        err = new Error("Member check thayu nathi. Internet check kari fari Unlock karo. Demo khulyu nathi.");
+      err.noCooldown = true;
+      throw err;
+    });
+  }, function(){
+    var err = new Error("Member check thayu nathi. Internet check kari fari Unlock karo. Demo khulyu nathi.");
+    err.noCooldown = true;
+    throw err;
+  });
+}
+function fetchApp(token){
+  return fetchWithTimeout(SUPABASE_URL + "/storage/v1/object/demo-app/app.html", {
+    method:"GET",
+    headers:{ "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization":"Bearer " + token }
+  }, 30000).then(function(res){
+    if(!res.ok){
+      var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
+      err.noCooldown = true;
+      throw err;
+    }
+    return res.text();
+  }, function(){
+    var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
+    err.noCooldown = true;
+    throw err;
+  });
+}
+function openApp(session, html){
+  var json = JSON.stringify(session)
+    .replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  document.open();
+  document.write("<script>window.__DEMO_SESSION=" + json + ";<\/script>" + html);
+  document.close();
+}
+$("lockShow").addEventListener("click", function(){
+  var input = $("lockPass");
+  var showing = input.type === "text";
+  input.type = showing ? "password" : "text";
+  this.textContent = showing ? "Show" : "Hide";
+  input.focus();
+});
+$("lockForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(busy || Date.now() < cooldownUntil) return;
+  var entered = $("lockPass").value;
+  if(!entered){
+    showError("Enter password first.");
+    $("lockPass").focus();
+    return;
+  }
+  busy = true;
+  var btn = $("lockBtn");
+  btn.disabled = true;
+  btn.textContent = "Signing in online…";
+  $("lockError").classList.remove("show");
+  var token = null, dev = deviceId();
+  signIn(entered).then(function(j){
+    entered = "";
+    clearPassword();
+    token = j.access_token;
+    var session = {
+      accessToken:j.access_token,
+      refreshToken:j.refresh_token || null,
+      expiresAt:Date.now() + (Math.max(60, Math.min(86400, Number(j.expires_in) || 3600)) * 1000),
+      isAdminDevice:false,
+      deviceId:dev
+    };
+    btn.textContent = "Member check thai rahyo chhe…";
+    return claimDevice(token, dev).then(function(claim){
+      session.isAdminDevice = !!claim.is_admin;
+      btn.textContent = "Demo khuli rahyo chhe…";
+      return fetchApp(token).then(function(html){
+        if(!html || html.length < 1000){
+          var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
+          err.noCooldown = true;
+          throw err;
+        }
+        openApp(session, html);
+      });
+    });
+  }).catch(function(err){
+    entered = "";
+    if(token) logout(token);
+    busy = false;
+    clearPassword();
+    var delay = 0;
+    if(!(err && err.noCooldown)){
+      failures++;
+      delay = Math.min(700 * Math.pow(2, failures - 1), 15000);
+      cooldownUntil = Date.now() + delay;
+    }
+    showError(((err && err.message) ? err.message : "Online sign-in failed. Check internet and try again.") +
+      (delay >= 2800 ? " " + Math.ceil(delay / 1000) + " second pachhi fari try karo." : ""));
+    btn.textContent = "Unlock";
+    setTimeout(function(){
+      btn.disabled = false;
+      $("lockPass").focus();
+    }, delay);
+  });
+});
+setTimeout(function(){ $("lockPass").focus(); }, 50);
+</script>
+</body>
+</html>
