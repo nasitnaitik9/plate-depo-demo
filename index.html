@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#243b8f">
+<meta name="theme-color" content="#ff7a00">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Demo Plate Depo">
@@ -20,25 +20,25 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;
-    padding:18px;background:#e6eaf5;color:#1b1e2b;
+    padding:18px;background:linear-gradient(160deg,#ffa200,#ff6a00);color:#1b1e2b;
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  .card{width:min(420px,100%);background:#fffef9;border:2.5px solid #243b8f;border-radius:14px;
-    padding:26px 22px 22px;text-align:center;box-shadow:0 8px 28px rgba(24,42,107,.16)}
-  .logo{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:#243b8f;color:#fff;
+  .card{width:min(420px,100%);background:#fff;border:none;border-radius:24px;
+    padding:26px 22px 22px;text-align:center;box-shadow:0 16px 44px rgba(120,50,0,.35)}
+  .logo{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#ffb300,#ff6a00);border:4px solid #ffe2c2;color:#fff;
     display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
-  h1{margin:0;color:#c1271b;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.1}
-  .member{margin:6px 0 4px;color:#243b8f;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+  h1{margin:0;color:#2c2c3a;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.1}
+  .member{margin:6px 0 4px;color:#e65100;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
   .sub{margin:8px 0 14px;color:#5b6072;font-size:15px;line-height:1.45}
   .error{display:none;margin:0 0 12px;padding:10px;border-radius:10px;background:#fdecea;color:#8f1d14;
     font-size:14px;font-weight:700;line-height:1.4}
   .error.show{display:block}
   label{display:block;text-align:left;font-weight:800;margin:0 0 6px}
   .row{display:flex;gap:8px}
-  input{flex:1 1 auto;min-width:0;min-height:50px;padding:10px 12px;border:1.5px solid #c9cfe4;
-    border-radius:10px;font-size:16px;background:#fff;color:#1b1e2b}
-  .show{flex:0 0 auto;min-height:50px;padding:0 14px;border:1.5px solid #c9cfe4;border-radius:10px;
-    background:#e8ecf9;color:#182a6b;font-size:15px;font-weight:800}
-  .unlock{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:10px;background:#c1271b;
+  input{flex:1 1 auto;min-width:0;min-height:50px;padding:10px 12px;border:1.5px solid #e3e3ef;
+    border-radius:12px;font-size:16px;background:#fff;color:#1b1e2b}
+  .show{flex:0 0 auto;min-height:50px;padding:0 14px;border:1.5px solid #ffb066;border-radius:12px;
+    background:#fff;color:#e65100;font-size:15px;font-weight:800}
+  .unlock{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff9e00,#ff6a00);box-shadow:0 4px 12px rgba(255,106,0,.3);
     color:#fff;font-size:17px;font-weight:900}
   .unlock:disabled{opacity:.65}
 </style>
@@ -58,7 +58,7 @@
     <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v26.9</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v27.0</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen par muko: iPhone Safari ma <b>Share → Add to Home Screen</b> · Android Chrome ma <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
@@ -285,7 +285,7 @@ if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
     location.hostname === "127.0.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=26.9", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=27.0", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });
