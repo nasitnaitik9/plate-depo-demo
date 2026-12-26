@@ -41,6 +41,16 @@
   .unlock{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff9e00,#ff6a00);box-shadow:0 4px 12px rgba(255,106,0,.3);
     color:#fff;font-size:17px;font-weight:900}
   .unlock:disabled{opacity:.65}
+  .card{animation:cardIn .35s cubic-bezier(.22,.9,.28,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+  .logo{box-shadow:0 10px 24px rgba(230,81,0,.30)}
+  input{transition:border-color .16s ease,box-shadow .16s ease}
+  input:focus{outline:none;border-color:#ff8a00;box-shadow:0 0 0 4px rgba(255,138,0,.20)}
+  button{transition:transform .16s ease,background .16s ease}
+  button:active{transform:scale(.97)}
+  button:focus-visible{outline:3px solid rgba(255,138,0,.55);outline-offset:2px}
+  body{padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -58,7 +68,7 @@
     <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v27.0</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v27.1</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen par muko: iPhone Safari ma <b>Share → Add to Home Screen</b> · Android Chrome ma <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
@@ -283,9 +293,9 @@ setTimeout(function(){ $("lockPass").focus(); }, 50);
    thay chhe — private app/data/password kyaarey cache thatu nathi. */
 if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1")){
+    location.hostname === "127.1.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=27.0", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=27.1", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });
