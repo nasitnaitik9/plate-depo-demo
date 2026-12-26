@@ -58,7 +58,7 @@
     <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v26.6</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v26.7</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen par muko: iPhone Safari ma <b>Share → Add to Home Screen</b> · Android Chrome ma <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
@@ -285,7 +285,7 @@ if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
     location.hostname === "127.0.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=26.6", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=26.7", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });
