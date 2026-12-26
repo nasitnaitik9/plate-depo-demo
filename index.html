@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="data:,">
-<title>Demo Software</title>
+<meta name="theme-color" content="#243b8f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Demo Plate Depo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Demo Plate Depo</title>
 <link rel="preconnect" href="https://szreaxwwbslcftntdont.supabase.co" crossorigin>
 <style>
   *{box-sizing:border-box}
@@ -51,6 +58,7 @@
     <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock</button>
+  <p class="sub" style="margin:14px 0 0;font-size:13px">📲 Home Screen par muko: iPhone Safari ma <b>Share → Add to Home Screen</b> · Android Chrome ma <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
 "use strict";
@@ -257,6 +265,20 @@ $("lockForm").addEventListener("submit", function(ev){
   });
 });
 setTimeout(function(){ $("lockPass").focus(); }, 50);
+</script>
+<script>
+"use strict";
+/* Home Screen install mate service worker. Fakt public shell cache
+   thay chhe — private app/data/password kyaarey cache thatu nathi. */
+if("serviceWorker" in navigator &&
+   (location.protocol === "https:" || location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1")){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      if(reg && reg.update) reg.update().catch(function(){});
+    }).catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
