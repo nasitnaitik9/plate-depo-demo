@@ -3,7 +3,7 @@
    Cache ma FAKT public shell/manifest/icons. Private app.html,
    Supabase API/data, password/session kyaarey cache nahi.
    Navigation network-first: lock/update hammesha fresh. */
-var CACHE = "demo-depo-shell-v26.4";
+var CACHE = "demo-depo-shell-v26.5";
 var SHELL = ["./", "index.html", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "apple-touch-icon.png"];
@@ -33,8 +33,10 @@ self.addEventListener("fetch", function(ev){
   if(req.mode === "navigate" || path.endsWith("/") || path.endsWith("/index.html")){
     /* Network-first: navu lock shell hammesha pehla, offline hoy to j cache. */
     ev.respondWith(fetch(req).then(function(res){
-      var copy = res.clone();
-      caches.open(CACHE).then(function(c){ c.put("index.html", copy); });
+      if(res && res.ok){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put("index.html", copy); });
+      }
       return res;
     }).catch(function(){
       return caches.match("index.html", { ignoreSearch:true });
