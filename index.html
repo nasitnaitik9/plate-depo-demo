@@ -20,7 +20,7 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;
-    padding:18px;background:#f7f7f5;color:#1b1e2b;
+    padding:18px;background:#fff8e1;color:#1b1e2b;
     font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   .card{width:min(420px,100%);background:#fff;border:none;border-radius:22px;
     padding:26px 22px 22px;text-align:center;box-shadow:0 16px 44px rgba(120,50,0,.35)}
@@ -38,7 +38,7 @@
     border-radius:12px;font-size:16px;background:#fff;color:#1b1e2b}
   .show{flex:0 0 auto;min-height:50px;padding:0 14px;border:1.5px solid #ffb066;border-radius:12px;
     background:#fff;color:#e65100;font-size:15px;font-weight:800}
-  .unlock{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:#f57c00;box-shadow:none;
+  .unlock{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;background:#d84315;box-shadow:none;
     color:#fff;font-size:17px;font-weight:900}
   .unlock:disabled{opacity:.65}
   .card{animation:cardIn .35s cubic-bezier(.22,.9,.28,1) both}
@@ -51,25 +51,27 @@
   button:focus-visible{outline:3px solid rgba(255,138,0,.55);outline-offset:2px}
   body{padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
   @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  small{font-size:11px;font-weight:700;opacity:.7}
+  .card{border-top:6px solid #ffb300}
 </style>
 </head>
 <body>
 <form class="card" id="lockForm" autocomplete="off">
   <div class="logo" aria-hidden="true">D</div>
   <h1>DEMO PLATE DEPO</h1>
-  <div class="member">Online Member Login</div>
-  <p class="sub">Aa online demo fakt tran member mate chhe.<br>Password nakho etle khulse.</p>
+  <div class="member">સભ્ય લોગિન · Online Member Login</div>
+  <p class="sub">આ ડેમો ફક્ત ત્રણ member માટે છે.<br><b>પાસવર્ડ નાખો એટલે ખુલશે.</b></p>
   <p class="error" id="lockError" role="alert" aria-live="polite"></p>
-  <label for="lockPass">Password</label>
+  <label for="lockPass">પાસવર્ડ <small>Password</small></label>
   <div class="row">
-    <input id="lockPass" type="password" placeholder="Enter password"
+    <input id="lockPass" type="password" placeholder="પાસવર્ડ નાખો"
       autocomplete="current-password" autocapitalize="none" autocorrect="off"
       spellcheck="false" aria-describedby="lockError">
-    <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
+    <button type="button" class="show" id="lockShow" aria-label="પાસવર્ડ બતાવો">બતાવો</button>
   </div>
-  <button class="unlock" type="submit" id="lockBtn">Unlock</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v27.5</b></p>
-  <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen par muko: iPhone Safari ma <b>Share → Add to Home Screen</b> · Android Chrome ma <b>⋮ menu → Install app / Add to Home screen</b></p>
+  <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v27.6</b></p>
+  <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
 "use strict";
@@ -98,7 +100,7 @@ function clearPassword(){
   var el = $("lockPass");
   el.value = "";
   el.type = "password";
-  $("lockShow").textContent = "Show";
+  $("lockShow").textContent = "બતાવો";
 }
 function newDeviceId(){
   try{
@@ -163,8 +165,8 @@ function signIn(password){
       if(!res.ok || !j || !j.access_token){
         var msg = String((j && (j.error_description || j.msg || j.message || j.error)) || "");
         if(res.status === 400 && /invalid login credentials/i.test(msg))
-          throw new Error("Wrong password. Try again.");
-        throw new Error("Online sign-in failed. Check internet and try again.");
+          throw new Error("પાસવર્ડ ખોટો છે. ફરી પ્રયાસ કરો.");
+        throw new Error("ઓનલાઈન લોગિન થયું નથી. ઇન્ટરનેટ તપાસી ફરી પ્રયાસ કરો.");
       }
       return j;
     });
@@ -223,7 +225,7 @@ $("lockShow").addEventListener("click", function(){
   var input = $("lockPass");
   var showing = input.type === "text";
   input.type = showing ? "password" : "text";
-  this.textContent = showing ? "Show" : "Hide";
+  this.textContent = showing ? "બતાવો" : "છુપાવો";
   input.focus();
 });
 $("lockForm").addEventListener("submit", function(ev){
@@ -231,14 +233,14 @@ $("lockForm").addEventListener("submit", function(ev){
   if(busy || Date.now() < cooldownUntil) return;
   var entered = $("lockPass").value;
   if(!entered){
-    showError("Enter password first.");
+    showError("પહેલા પાસવર્ડ નાખો.");
     $("lockPass").focus();
     return;
   }
   busy = true;
   var btn = $("lockBtn");
   btn.disabled = true;
-  btn.textContent = "Signing in online…";
+  btn.textContent = "લોગિન થઈ રહ્યું છે…";
   $("lockError").classList.remove("show");
   var token = null, dev = deviceId();
   signIn(entered).then(function(j){
@@ -252,10 +254,10 @@ $("lockForm").addEventListener("submit", function(ev){
       isAdminDevice:false,
       deviceId:dev
     };
-    btn.textContent = "Member check thai rahyo chhe…";
+    btn.textContent = "member તપાસ થઈ રહી છે…";
     return claimDevice(token, dev).then(function(claim){
       session.isAdminDevice = !!claim.is_admin;
-      btn.textContent = "Demo khuli rahyo chhe…";
+      btn.textContent = "ડેમો ખુલી રહ્યો છે…";
       return fetchApp(token).then(function(html){
         if(!html || html.length < 1000){
           var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
@@ -278,7 +280,7 @@ $("lockForm").addEventListener("submit", function(ev){
     }
     showError(((err && err.message) ? err.message : "Online sign-in failed. Check internet and try again.") +
       (delay >= 2800 ? " " + Math.ceil(delay / 1000) + " second pachhi fari try karo." : ""));
-    btn.textContent = "Unlock";
+    btn.textContent = "ખોલો · Unlock";
     setTimeout(function(){
       btn.disabled = false;
       $("lockPass").focus();
@@ -295,7 +297,7 @@ if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
     location.hostname === "127.1.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=27.5", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=27.6", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });
