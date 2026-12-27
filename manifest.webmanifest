@@ -5,7 +5,7 @@
   "lang": "gu",
   "start_url": ".",
   "scope": ".",
-  "display": "browser",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#e6eaf5",
   "theme_color": "#243b8f",
