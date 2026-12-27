@@ -74,7 +74,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh · Navu Update<br><small>નવું અપડેટ જુઓ</small></button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.13</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.14</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
@@ -346,7 +346,7 @@ if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
     location.hostname === "127.0.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=28.13", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=28.14", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });
