@@ -69,7 +69,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh · Navu Update<br><small>નવું અપડેટ જુઓ</small></button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.35</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.36</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
@@ -180,7 +180,9 @@ function claimDevice(token, dev){
     return res.text().then(function(text){
       var j = null;
       try{ j = text ? JSON.parse(text) : null; }catch(e){}
-      if(Array.isArray(j)) j = j[0] || null;
+      if(Array.isArray(j)) j = j.length ? j[0] : null;
+      if(j === true) j = { ok:true, is_admin:false };
+      if(j === false) j = { ok:false, is_admin:false };
       if(j && typeof j === "object"){
         j.ok = (j.ok === true || j.ok === "true" || j.ok === 1);
         j.is_admin = (j.is_admin === true || j.is_admin === "true" || j.is_admin === 1);
@@ -248,7 +250,15 @@ function refreshForUpdate(){
   try{
     if("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations){
       jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
-        return Promise.all(regs.map(function(reg){
+        /* Fakt aa demo na scope no SW j unregister karo. */
+        var dir = location.pathname.replace(/[^/]*$/, "");
+        return Promise.all(regs.filter(function(reg){
+          try{
+            var sc = new URL(reg.scope);
+            return sc.origin === location.origin &&
+              (sc.pathname === dir || (sc.pathname !== "/" && dir.indexOf(sc.pathname) === 0));
+          }catch(e){ return false; }
+        }).map(function(reg){
           var p = (reg && reg.update) ? reg.update().catch(function(){}) : Promise.resolve();
           return p.then(function(){
             return (reg && reg.unregister) ? reg.unregister().catch(function(){}) : null;
@@ -342,7 +352,7 @@ if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
     location.hostname === "127.0.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=28.32", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=28.36", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });

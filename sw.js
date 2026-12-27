@@ -2,8 +2,8 @@
 /* Demo Plate Depo service worker — Home Screen install mate fakt.
    Cache ma FAKT public shell/manifest/icons. Private app.html,
    Supabase API/data, password/session kyaarey cache nahi.
-   Navigation network-first: lock/update hammesha fresh. */
-var CACHE = "demo-depo-shell-v28.35";
+   Navigation network-first fakt shell page mate j. */
+var CACHE = "demo-depo-shell-v28.36";
 var SHELL = ["./", "index.html", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "apple-touch-icon.png"];
@@ -27,11 +27,16 @@ self.addEventListener("fetch", function(ev){
   try{ url = new URL(req.url); }catch(e){ return; }
   /* Bija origin (Supabase API/storage) — cache ma kyaarey nahi. */
   if(url.origin !== self.location.origin) return;
-  var path = url.pathname;
-  var isShell = SHELL.some(function(p){
-    return path.endsWith("/" + p) || (p === "./" && path.endsWith("/"));
-  });
-  if(req.mode === "navigate" || path.endsWith("/") || path.endsWith("/index.html")){
+  /* Fakt potana scope ni andar na shell file j. Bija path/folder
+     ni navigation ke file cache ma nahi, network thi j jashe. */
+  var scopePath = "/";
+  try{ scopePath = new URL(self.registration.scope).pathname; }catch(e){}
+  if(url.pathname.indexOf(scopePath) !== 0) return;
+  var rel = url.pathname.slice(scopePath.length);
+  var isShellPage = (rel === "" || rel === "index.html");
+  var isShell = isShellPage || SHELL.indexOf(rel) !== -1;
+  if(req.mode === "navigate"){
+    if(!isShellPage) return; /* Biji navigation cache nahi. */
     /* Network-first: navu lock shell hammesha pehla, offline hoy to j cache. */
     ev.respondWith(fetch(req).then(function(res){
       if(res && res.ok){
