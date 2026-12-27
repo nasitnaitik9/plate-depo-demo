@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#123a7d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="no">
+<meta name="apple-mobile-web-app-capable" content="no">
 <meta name="apple-mobile-web-app-title" content="Demo Plate Depo">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
@@ -48,6 +48,7 @@
   @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
   .logo{box-shadow:0 10px 24px rgba(18,58,125,.35)}
   input{transition:border-color .16s ease,box-shadow .16s ease}
+  input.masked{-webkit-text-security:disc;text-security:disc}
   input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.18)}
   button{transition:transform .16s ease,background .16s ease}
   button:active{transform:scale(.97)}
@@ -59,7 +60,7 @@
 </style>
 </head>
 <body>
-<form class="card" id="lockForm" autocomplete="on">
+<form class="card" id="lockForm" autocomplete="off">
   <div class="logo" aria-hidden="true">D</div>
   <h1>DEMO PLATE DEPO</h1>
   <div class="member">સભ્ય લોગિન · Online Member Login</div>
@@ -67,15 +68,14 @@
   <p class="error" id="lockError" role="alert" aria-live="polite"></p>
   <label for="lockPass">પાસવર્ડ <small>Password</small></label>
   <div class="row">
-    <input type="text" name="username" autocomplete="username" value="member" tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;pointer-events:none;height:1px;width:1px">
-    <input id="lockPass" name="password" type="password" maxlength="256" placeholder="પાસવર્ડ નાખો"
-      autocomplete="current-password" autocapitalize="none" autocorrect="off" inputmode="text" enterkeyhint="go"
+    <input id="lockPass" class="masked" name="lockpass" type="text" maxlength="256" placeholder="પાસવર્ડ નાખો"
+      autocomplete="off" autocapitalize="none" autocorrect="off" inputmode="text" enterkeyhint="go"
       spellcheck="false" aria-describedby="lockError">
     <button type="button" class="show" id="lockShow" aria-label="પાસવર્ડ બતાવો">બતાવો</button>
   </div>
   <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh · Navu Update<br><small>નવું અપડેટ જુઓ</small></button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.24</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.25</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Install app / Add to Home screen</b></p>
 </form>
 <script>
@@ -104,7 +104,7 @@ function showError(msg){
 function clearPassword(){
   var el = $("lockPass");
   el.value = "";
-  el.type = "password";
+  el.type = "text"; el.classList.add("masked");
   $("lockShow").textContent = "બતાવો";
 }
 function newDeviceId(){
@@ -278,8 +278,8 @@ function refreshForUpdate(){
 $("refreshBtn").addEventListener("click", refreshForUpdate);
 $("lockShow").addEventListener("click", function(){
   var input = $("lockPass");
-  var showing = input.type === "text";
-  input.type = showing ? "password" : "text";
+  var showing = !input.classList.contains("masked");
+  input.classList.toggle("masked", showing);
   this.textContent = showing ? "બતાવો" : "છુપાવો";
   input.focus();
 });
@@ -342,10 +342,6 @@ $("lockForm").addEventListener("submit", function(ev){
 /* iPhone Home Screen: load par auto-focus NAHI — keyboard vagar focus thai
    jay to tap par pan keyboard khultu nathi. Fakt user tap thi j focus. */
 window.addEventListener("pageshow", function(){ try{ $("lockPass").blur(); }catch(e){} });
-$("lockPass").addEventListener("pointerdown", function(){
-  var el=this;
-  if(document.activeElement===el){ el.blur(); setTimeout(function(){ el.focus(); },0); }
-});
 </script>
 <script>
 "use strict";
@@ -355,7 +351,7 @@ if("serviceWorker" in navigator &&
    (location.protocol === "https:" || location.hostname === "localhost" ||
     location.hostname === "127.0.0.1")){
   window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=28.24", { updateViaCache:"none" }).then(function(reg){
+    navigator.serviceWorker.register("sw.js?v=28.25", { updateViaCache:"none" }).then(function(reg){
       if(reg && reg.update) reg.update().catch(function(){});
     }).catch(function(){});
   });
