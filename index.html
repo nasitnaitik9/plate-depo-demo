@@ -5,14 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#123a7d">
-<meta name="mobile-web-app-capable" content="no">
-<meta name="apple-mobile-web-app-capable" content="no">
-<meta name="apple-mobile-web-app-title" content="Demo Plate Depo">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>Demo Plate Depo</title>
@@ -66,8 +61,8 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh · Navu Update<br><small>નવું અપડેટ જુઓ</small></button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.45</b></p>
-  <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Install app / Add to Home screen</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.46</b></p>
+  <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Add to Home screen</b></p>
 </form>
 <script>
 "use strict";
@@ -76,16 +71,6 @@ var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_F80JuDemePKuoCFEVAI_eA_AdrOSdoJ";
 var MEMBER_EMAIL = "demomembers@ngplatedepo.local";
 var DEVICE_KEY = "demo-device-id-v1";
 var busy = false, failures = 0, cooldownUntil = 0;
-/* Android install prompt lock screen par j ave chhe (app khulta pehla).
-   Ahi pakdi ne window ma muko — document.write pachhi app e vanchshe. */
-window.__DEMO_INSTALL_PROMPT = null;
-window.addEventListener("beforeinstallprompt", function(ev){
-  ev.preventDefault();
-  window.__DEMO_INSTALL_PROMPT = ev;
-});
-window.addEventListener("appinstalled", function(){
-  window.__DEMO_INSTALL_PROMPT = null;
-});
 function $(id){ return document.getElementById(id); }
 function showError(msg){
   var el = $("lockError");
@@ -223,7 +208,7 @@ function openApp(session, html){
   document.write("<script>window.__DEMO_SESSION=" + json + ";<\/script>" + html);
   document.close();
 }
-/* Navu update jova mate: potano shell cache clear + SW update/unregister,
+/* Navu update jova mate: juno cache clear + juno SW unregister,
    pachhi cache-bust reload. Device id / data clear thatu nathi. */
 var refreshing = false;
 function refreshForUpdate(){
@@ -255,10 +240,7 @@ function refreshForUpdate(){
               (sc.pathname === dir || (sc.pathname !== "/" && dir.indexOf(sc.pathname) === 0));
           }catch(e){ return false; }
         }).map(function(reg){
-          var p = (reg && reg.update) ? reg.update().catch(function(){}) : Promise.resolve();
-          return p.then(function(){
-            return (reg && reg.unregister) ? reg.unregister().catch(function(){}) : null;
-          });
+          return (reg && reg.unregister) ? reg.unregister().catch(function(){}) : null;
         }));
       }).catch(function(){}));
     }
@@ -340,17 +322,37 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* Home Screen install mate service worker. Fakt public shell cache
-   thay chhe — private app/data/password kyaarey cache thatu nathi. */
-if("serviceWorker" in navigator &&
-   (location.protocol === "https:" || location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1")){
-  window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js?v=28.45", { updateViaCache:"none" }).then(function(reg){
-      if(reg && reg.update) reg.update().catch(function(){});
-    }).catch(function(){});
-  });
-}
+/* v28.46 keyboard fix: service worker + manifest kadhi nakhya.
+   Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
+   Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
+   navo SW register thato nathi. Reload pan thatu nathi. */
+(function(){
+  try{
+    if(window.caches && caches.keys){
+      caches.keys().then(function(keys){
+        keys.forEach(function(k){
+          if(k.indexOf("demo-depo-shell-") === 0) caches.delete(k);
+        });
+      }).catch(function(){});
+    }
+  }catch(e){}
+  try{
+    if("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations){
+      var dir = location.pathname.replace(/[^/]*$/, "");
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        regs.forEach(function(reg){
+          try{
+            var sc = new URL(reg.scope);
+            if(sc.origin === location.origin &&
+               (sc.pathname === dir || (sc.pathname !== "/" && dir.indexOf(sc.pathname) === 0))){
+              reg.unregister().catch(function(){});
+            }
+          }catch(e){}
+        });
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
