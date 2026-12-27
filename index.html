@@ -32,7 +32,7 @@
     border-radius:12px;font-size:16px;background:#fff;color:#1b1e2b}
   .show{display:block;width:100%;margin-top:8px;min-height:50px;padding:0 14px;border:1.5px solid #9dbcf0;border-radius:12px;
     background:linear-gradient(135deg,#2f7df6,#2563eb);color:#fff;font-size:15px;font-weight:800}
-  .unlock{width:100%;min-height:56px;margin-top:14px;border:0;border-radius:14px;background:#123a7d;
+  .unlock{width:100%;min-height:56px;margin-top:14px;border:2px solid #137547;border-radius:14px;background:linear-gradient(135deg,#22a85c,#137547);
     color:#fff;font-size:17px;font-weight:900}
   .unlock:disabled{opacity:.65}
   .refresh{width:100%;min-height:52px;margin-top:10px;border:2px solid #0e7490;border-radius:14px;
@@ -61,7 +61,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh · Navu Update<br><small>નવું અપડેટ જુઓ</small></button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.51</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.52</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Add to Home screen</b></p>
 </form>
 <script>
@@ -322,7 +322,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.51 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.52 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
