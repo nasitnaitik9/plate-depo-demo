@@ -65,7 +65,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.63</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.64</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -136,6 +136,13 @@ function headers(token){
   if(token) h["Authorization"] = "Bearer " + token;
   return h;
 }
+function failError(msg){ var e=new Error(msg); e.noCooldown=true; return e; }
+function netError(err){
+  if(navigator && navigator.onLine===false) return failError("Internet bandh chhe. Internet chalu kari fari try karo.");
+  if(err && err.name==="AbortError") return failError("Internet slow chhe. Fari try karo.");
+  return failError("Server sudhi pahonchayu nahi. Internet check kari fari try karo.");
+}
+function waitMs(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
 function logout(token){
   if(!token) return;
   fetchWithTimeout(SUPABASE_URL + "/auth/v1/logout?scope=local", {
@@ -164,6 +171,9 @@ function signIn(password){
       }
       return j;
     });
+  }).catch(function(err){
+    if(err && /Password khoto|Bau try|Login thayu/.test(err.message||"")) throw err;
+    throw netError(err);
   });
 }
 function claimDevice(token, dev){
@@ -185,14 +195,25 @@ function claimDevice(token, dev){
       var err;
       if(j && j.ok === false && j.reason === "device_limit")
         err = new Error("Fakt 3 phone mate chhe. Aa phone ma nahi khule.");
+      else if(res.status===401||res.status===403)
+        err = new Error("Login puru thayu. Fari password nakhi kholo.");
+      else if(res.status===429)
+        err = new Error("Bau try thaya. Thodi var pachhi fari try karo.");
+      else if(res.status>=500)
+        err = new Error("Server ma problem chhe. Thodi var pachhi fari try karo.");
       else
-        err = new Error("Khulyu nahi. Internet check kari fari try karo.");
+        err = new Error("Member check thayu nahi ("+res.status+"). Fari try karo.");
       err.noCooldown = true;
       throw err;
     });
-  }, function(){
-    var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
-    err.noCooldown = true;
+  }, function(err){ throw netError(err); });
+}
+function claimDeviceRetry(token,dev,tries){
+  tries=tries||0;
+  return claimDevice(token,dev).catch(function(err){
+    var m=String(err&&err.message||"");
+    if(tries<2 && /Server|pahonchayu|slow/.test(m))
+      return waitMs(900*(tries+1)).then(function(){ return claimDeviceRetry(token,dev,tries+1); });
     throw err;
   });
 }
@@ -202,14 +223,28 @@ function fetchApp(token){
     headers:{ "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization":"Bearer " + token }
   }, 30000).then(function(res){
     if(!res.ok){
-      var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
-      err.noCooldown = true;
-      throw err;
+      if(res.status===401||res.status===403) throw failError("Login puru thayu. Fari password nakhi kholo.");
+      if(res.status===404) throw failError("Navu update haji ready nathi. Refresh dabavi fari try karo.");
+      if(res.status===429) throw failError("Bau try thaya. Thodi var pachhi fari try karo.");
+      if(res.status>=500) throw failError("Server ma problem chhe. Thodi var pachhi fari try karo.");
+      throw failError("Software load thayu nahi ("+res.status+"). Fari try karo.");
     }
     return res.text();
-  }, function(){
-    var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
-    err.noCooldown = true;
+  }, function(err){ throw netError(err); });
+}
+function fetchAppRetry(token,tries){
+  tries=tries||0;
+  return fetchApp(token).then(function(html){
+    var m=html && html.match(/v28\.(\d+)/);
+    var ok = html && html.length>1000 && /DEMO PLATE DEPO/i.test(html) && m;
+    if(ok && Number(m[1])>=64) return html;
+    if(tries<3) return waitMs(1000*(tries+1)).then(function(){ return fetchAppRetry(token,tries+1); });
+    if(ok) return html; /* version mismatch hoy to pan kholo, lockout nahi */
+    throw failError("Navu update haji ready nathi. Refresh dabavi fari try karo.");
+  }).catch(function(err){
+    var msg=String(err&&err.message||"");
+    if(tries<3 && /Server|pahonchayu|slow|ready nathi/.test(msg))
+      return waitMs(1000*(tries+1)).then(function(){ return fetchAppRetry(token,tries+1); });
     throw err;
   });
 }
@@ -316,16 +351,9 @@ $("lockForm").addEventListener("submit", function(ev){
       deviceId:dev
     };
     btn.textContent = "member તપાસ થઈ રહી છે…";
-    return claimDevice(token, dev).then(function(claim){ session.isAdmin = !!(claim && (claim.is_admin===true||claim.is_admin==='true'||claim.isAdmin===true));
+    return claimDeviceRetry(token, dev).then(function(claim){ session.isAdmin = !!(claim && (claim.is_admin===true||claim.is_admin==='true'||claim.isAdmin===true));
       btn.textContent = "ડેમો ખુલી રહ્યો છે…";
-      return fetchApp(token).then(function(html){
-        if(!html || html.length < 1000 || html.indexOf("v28.63") === -1){
-          var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
-          err.noCooldown = true;
-          throw err;
-        }
-        openApp(session, html);
-      });
+      return fetchAppRetry(token).then(function(html){ openApp(session, html); });
     });
   }).catch(function(err){
     entered = "";
@@ -338,7 +366,7 @@ $("lockForm").addEventListener("submit", function(ev){
       delay = Math.min(700 * Math.pow(2, failures - 1), 15000);
       cooldownUntil = Date.now() + delay;
     }
-    showError(((err && err.message) ? err.message : "Khulyu nahi. Internet check kari fari try karo.") +
+    showError(((err && err.message) ? err.message : "Khulyu nahi. Fari try karo.") +
       (delay >= 2800 ? " " + Math.ceil(delay / 1000) + " second pachhi fari try karo." : ""));
     btn.textContent = "Unlock · Kholo";
     $("refreshBtn").disabled = false;
@@ -351,7 +379,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.63 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.64 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
