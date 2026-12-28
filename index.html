@@ -49,7 +49,7 @@
   small{font-size:11px;font-weight:700;opacity:1;color:#3d4457}
   .card{border-top:6px solid #2563eb}
 
-  /* v28.72 lock overlap/crop fix */
+  /* v28.73 lock overlap/crop fix */
   .card{box-sizing:border-box;overflow:hidden}
   h1{overflow-wrap:break-word}
   .member,.sub{overflow-wrap:break-word}
@@ -68,7 +68,7 @@
   button:disabled{opacity:1!important;filter:saturate(.72) brightness(.96)}
   button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
 
-  /* v28.72 lock colour highlight */
+  /* v28.73 lock colour highlight */
   .card{border-top:6px solid #2563eb;box-shadow:0 14px 36px rgba(22,35,63,.18)}
   .member{display:inline-block;background:#e3ecff;color:#1e40af;border:1.5px solid #b8ccf7;
     border-radius:999px;padding:3px 14px}
@@ -100,7 +100,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.72</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.73</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -414,7 +414,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.72 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.73 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
