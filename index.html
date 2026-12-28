@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co https://cdn.jsdelivr.net; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src blob: https://cdn.jsdelivr.net; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -47,6 +48,22 @@
   @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   small{font-size:11px;font-weight:700;opacity:1;color:#3d4457}
   .card{border-top:6px solid #2563eb}
+
+  /* v28.65 lock overlap/crop fix */
+  .card{box-sizing:border-box;overflow:hidden}
+  h1{overflow-wrap:break-word}
+  .member,.sub{overflow-wrap:break-word}
+  .error{box-sizing:border-box;max-width:100%;overflow-wrap:break-word}
+  .row{min-width:0}
+  .row input{flex:1 1 0;min-width:0;width:0}
+  .show{flex:0 1 auto;min-width:64px;white-space:nowrap}
+  .unlock,.refresh{white-space:normal;line-height:1.25;overflow-wrap:break-word}
+  @media(max-width:420px){
+    body{padding:18px 12px}
+    .card{padding:22px 16px 18px}
+    .logo{width:72px;height:72px;line-height:64px}
+    .show{padding:0 12px}
+  }
 </style>
 </head>
 <body>
@@ -65,7 +82,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.64</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.65</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -237,7 +254,7 @@ function fetchAppRetry(token,tries){
   return fetchApp(token).then(function(html){
     var m=html && html.match(/v28\.(\d+)/);
     var ok = html && html.length>1000 && /DEMO PLATE DEPO/i.test(html) && m;
-    if(ok && Number(m[1])>=64) return html;
+    if(ok && Number(m[1])>=65) return html;
     if(tries<3) return waitMs(1000*(tries+1)).then(function(){ return fetchAppRetry(token,tries+1); });
     if(ok) return html; /* version mismatch hoy to pan kholo, lockout nahi */
     throw failError("Navu update haji ready nathi. Refresh dabavi fari try karo.");
@@ -379,7 +396,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.64 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.65 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
