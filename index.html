@@ -49,7 +49,7 @@
   small{font-size:11px;font-weight:700;opacity:1;color:#3d4457}
   .card{border-top:6px solid #2563eb}
 
-  /* v28.71 lock overlap/crop fix */
+  /* v28.72 lock overlap/crop fix */
   .card{box-sizing:border-box;overflow:hidden}
   h1{overflow-wrap:break-word}
   .member,.sub{overflow-wrap:break-word}
@@ -67,6 +67,21 @@
   body{padding:max(18px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
   button:disabled{opacity:1!important;filter:saturate(.72) brightness(.96)}
   button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
+
+  /* v28.72 lock colour highlight */
+  .card{border-top:6px solid #2563eb;box-shadow:0 14px 36px rgba(22,35,63,.18)}
+  .member{display:inline-block;background:#e3ecff;color:#1e40af;border:1.5px solid #b8ccf7;
+    border-radius:999px;padding:3px 14px}
+  .sub{color:#334155}
+  .sub b{background:#e2f6ec;color:#14532d;border-radius:6px;padding:0 5px}
+  label{color:#16233f}
+  .error{border:2px solid #f0a8a0;color:#991b1b;font-weight:900}
+  .show{background:#e3ecff;color:#1e40af;border:2px solid #2456d6;font-weight:900}
+  .unlock{background:linear-gradient(135deg,#15803d,#14532d);border-color:#14532d;color:#fff}
+  .refresh{background:linear-gradient(135deg,#0369a1,#0e4d7a);border-color:#0e4d7a;color:#fff}
+  input{border-color:#b8ccf7;color:#16233f;font-weight:700}
+  input:focus{border-color:#2456d6;outline:3px solid #e3ecff;box-shadow:0 0 0 1.5px #2456d6}
+  ::selection{background:#fde68a;color:#451a03}
 </style>
 </head>
 <body>
@@ -85,7 +100,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.71</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.72</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -399,7 +414,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.71 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.72 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
