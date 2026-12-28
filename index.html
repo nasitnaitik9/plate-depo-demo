@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co https://cdn.jsdelivr.net; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src blob: https://cdn.jsdelivr.net; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#123a7d">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -27,11 +27,11 @@
     font-size:14px;font-weight:700;line-height:1.4}
   .error.show{display:block}
   label{display:block;text-align:left;font-weight:800;margin:0 0 6px}
-  .row{display:block}
-  input{display:block;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid #c7d7f5;
+  .row{display:flex;gap:8px;align-items:stretch}
+  input{display:block;flex:1;min-width:0;width:auto;min-height:50px;padding:10px 12px;border:1.5px solid #c7d7f5;
     border-radius:12px;font-size:16px;background:#fff;color:#1b1e2b}
-  .show{display:block;width:100%;margin-top:8px;min-height:50px;padding:0 14px;border:1.5px solid #9dbcf0;border-radius:12px;
-    background:linear-gradient(135deg,#2f7df6,#2563eb);color:#fff;font-size:15px;font-weight:800}
+  .show{display:block;flex:0 0 auto;width:auto;margin-top:0;min-height:50px;padding:0 14px;border:1.5px solid #9dbcf0;border-radius:12px;
+    background:#eef4ff;color:#123a7d;font-size:14px;font-weight:800}
   .unlock{width:100%;min-height:56px;margin-top:14px;border:2px solid #137547;border-radius:14px;background:linear-gradient(135deg,#22a85c,#137547);
     color:#fff;font-size:17px;font-weight:900}
   .unlock:disabled{opacity:.65}
@@ -49,20 +49,20 @@
 <form class="card" id="lockForm" autocomplete="off">
   <div class="logo" aria-hidden="true">D</div>
   <h1>DEMO PLATE DEPO</h1>
-  <div class="member">સભ્ય લોગિન · Online Member Login</div>
-  <p class="sub">આ ડેમો ફક્ત ત્રણ member માટે છે.<br><b>પાસવર્ડ નાખો એટલે ખુલશે.</b></p>
+  <div class="member">Member Login</div>
+  <p class="sub"><b>Password nakho, software khulse.</b></p>
   <p class="error" id="lockError" role="alert" aria-live="polite"></p>
-  <label for="lockPass">પાસવર્ડ <small>Password</small></label>
+  <label for="lockPass">Password</label>
   <div class="row">
-    <input id="lockPass" name="password" type="password" maxlength="256" placeholder="પાસવર્ડ નાખો"
+    <input id="lockPass" name="password" type="password" maxlength="256" placeholder="Password nakho"
       autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go"
       spellcheck="false" aria-describedby="lockError">
-    <button type="button" class="show" id="lockShow" aria-label="પાસવર્ડ બતાવો">બતાવો</button>
+    <button type="button" class="show" id="lockShow" aria-label="Show password">Show</button>
   </div>
-  <button class="unlock" type="submit" id="lockBtn">ખોલો · Unlock</button>
-  <button class="refresh" type="button" id="refreshBtn">↻ Refresh · Navu Update<br><small>નવું અપડેટ જુઓ</small></button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.56</b></p>
-  <p class="sub" style="margin:8px 0 0;font-size:13px">📲 હોમ સ્ક્રીન પર મૂકો: iPhone Safari માં <b>Share → Add to Home Screen</b> · Android Chrome માં <b>⋮ menu → Add to Home screen</b></p>
+  <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
+  <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.57</b></p>
+  <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
 "use strict";
@@ -81,7 +81,7 @@ function clearPassword(){
   var el = $("lockPass");
   el.value = "";
   el.type = "password";
-  $("lockShow").textContent = "બતાવો";
+  $("lockShow").textContent = "Show";
 }
 function newDeviceId(){
   try{
@@ -139,15 +139,15 @@ function signIn(password){
       var j = null;
       try{ j = JSON.parse(text || "{}"); }catch(e){}
       if(res.status === 429){
-        var e1 = new Error("Bau badha prayas thaya. Thodi var pachhi fari try karo.");
+        var e1 = new Error("Bau try thaya. Thodi var pachhi fari try karo.");
         e1.noCooldown = true;
         throw e1;
       }
       if(!res.ok || !j || !j.access_token){
         var msg = String((j && (j.error_description || j.msg || j.message || j.error)) || "");
         if(res.status === 400 && /invalid login credentials/i.test(msg))
-          throw new Error("પાસવર્ડ ખોટો છે. ફરી પ્રયાસ કરો.");
-        throw new Error("ઓનલાઈન લોગિન થયું નથી. ઇન્ટરનેટ તપાસી ફરી પ્રયાસ કરો.");
+          throw new Error("Password khoto chhe. Fari try karo.");
+        throw new Error("Login thayu nahi. Internet check kari fari try karo.");
       }
       return j;
     });
@@ -171,14 +171,14 @@ function claimDevice(token, dev){
       if(res.ok && j && j.ok === true) return j;
       var err;
       if(j && j.ok === false && j.reason === "device_limit")
-        err = new Error("Aa demo fakt 3 phone mate chhe. Chotha phone ma nahi khule.");
+        err = new Error("Fakt 3 phone mate chhe. Aa phone ma nahi khule.");
       else
-        err = new Error("Member check thayu nathi. Internet check kari fari Unlock karo. Demo khulyu nathi.");
+        err = new Error("Khulyu nahi. Internet check kari fari try karo.");
       err.noCooldown = true;
       throw err;
     });
   }, function(){
-    var err = new Error("Member check thayu nathi. Internet check kari fari Unlock karo. Demo khulyu nathi.");
+    var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
     err.noCooldown = true;
     throw err;
   });
@@ -189,13 +189,13 @@ function fetchApp(token){
     headers:{ "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization":"Bearer " + token }
   }, 30000).then(function(res){
     if(!res.ok){
-      var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
+      var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
       err.noCooldown = true;
       throw err;
     }
     return res.text();
   }, function(){
-    var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
+    var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
     err.noCooldown = true;
     throw err;
   });
@@ -262,14 +262,14 @@ $("lockShow").addEventListener("click", function(){
   var input = $("lockPass");
   var showing = input.type === "text";
   input.type = showing ? "password" : "text";
-  this.textContent = showing ? "બતાવો" : "છુપાવો";
+  this.textContent = showing ? "Show" : "Hide";
 });
 $("lockForm").addEventListener("submit", function(ev){
   ev.preventDefault();
   if(busy || Date.now() < cooldownUntil) return;
   var entered = $("lockPass").value;
   if(!entered){
-    showError("પહેલા પાસવર્ડ નાખો.");
+    showError("Pehla password nakho.");
     return;
   }
   busy = true;
@@ -293,7 +293,7 @@ $("lockForm").addEventListener("submit", function(ev){
       btn.textContent = "ડેમો ખુલી રહ્યો છે…";
       return fetchApp(token).then(function(html){
         if(!html || html.length < 1000){
-          var err = new Error("Demo khulyu nathi. Internet check kari fari Unlock karo.");
+          var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
           err.noCooldown = true;
           throw err;
         }
@@ -311,7 +311,7 @@ $("lockForm").addEventListener("submit", function(ev){
       delay = Math.min(700 * Math.pow(2, failures - 1), 15000);
       cooldownUntil = Date.now() + delay;
     }
-    showError(((err && err.message) ? err.message : "Online sign-in failed. Check internet and try again.") +
+    showError(((err && err.message) ? err.message : "Khulyu nahi. Internet check kari fari try karo.") +
       (delay >= 2800 ? " " + Math.ceil(delay / 1000) + " second pachhi fari try karo." : ""));
     btn.textContent = "ખોલો · Unlock";
     setTimeout(function(){ btn.disabled = false; }, delay);
@@ -322,7 +322,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.56 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.57 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
