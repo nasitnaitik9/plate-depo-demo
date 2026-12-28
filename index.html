@@ -61,7 +61,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.58</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.59</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -307,7 +307,7 @@ $("lockForm").addEventListener("submit", function(ev){
     return claimDevice(token, dev).then(function(claim){ session.isAdmin = !!(claim && (claim.is_admin===true||claim.is_admin==='true'||claim.isAdmin===true));
       btn.textContent = "ડેમો ખુલી રહ્યો છે…";
       return fetchApp(token).then(function(html){
-        if(!html || html.length < 1000 || html.indexOf("v28.58") === -1){
+        if(!html || html.length < 1000 || html.indexOf("v28.59") === -1){
           var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
           err.noCooldown = true;
           throw err;
@@ -339,7 +339,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.58 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.59 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
