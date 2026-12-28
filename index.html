@@ -23,8 +23,9 @@
   h1{margin:0;color:#123a7d;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.1}
   .member{margin:6px 0 4px;color:#1d4ed8;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
   .sub{margin:8px 0 14px;color:#3d4457;font-size:15px;line-height:1.45}
-  .error{display:none;margin:0 0 12px;padding:10px;border-radius:10px;background:#fdecea;color:#8f1d14;
+  .error{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#fdecea;color:#8f1d14;
     font-size:14px;font-weight:700;line-height:1.4}
+  .error[hidden]{display:none!important}
   .error.show{display:block}
   label{display:block;text-align:left;font-weight:800;margin:0 0 6px}
   .row{display:flex;gap:8px;align-items:stretch}
@@ -54,7 +55,7 @@
   <h1>DEMO PLATE DEPO</h1>
   <div class="member">Member Login</div>
   <p class="sub"><b>Password nakho, software khulse.</b></p>
-  <p class="error" id="lockError" role="alert" aria-live="polite"></p>
+  <p class="error" id="lockError" role="alert" aria-live="polite" hidden></p>
   <label for="lockPass">Password</label>
   <div class="row">
     <input id="lockPass" name="password" type="password" maxlength="256" placeholder="Password nakho"
@@ -64,7 +65,7 @@
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.61</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v28.62</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -78,7 +79,14 @@ function $(id){ return document.getElementById(id); }
 function showError(msg){
   var el = $("lockError");
   el.textContent = msg;
+  el.hidden = false;
   el.classList.add("show");
+}
+function hideError(){
+  var el = $("lockError");
+  el.textContent = "";
+  el.classList.remove("show");
+  el.hidden = true;
 }
 function clearPassword(){
   var el = $("lockPass");
@@ -262,6 +270,7 @@ function refreshForUpdate(){
   Promise.all(jobs).then(go, go);
   setTimeout(go, 3000);
 }
+$("lockPass").addEventListener("input", hideError);
 $("refreshBtn").addEventListener("click", refreshForUpdate);
 $("lockShow").addEventListener("pointerdown", function(e){ e.preventDefault(); });
 $("lockShow").addEventListener("click", function(){
@@ -294,7 +303,7 @@ $("lockForm").addEventListener("submit", function(ev){
   $("lockShow").disabled = true;
   if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
   btn.textContent = "લોગિન થઈ રહ્યું છે…";
-  $("lockError").classList.remove("show");
+  hideError();
   var token = null, dev = deviceId();
   signIn(entered).then(function(j){
     entered = "";
@@ -310,7 +319,7 @@ $("lockForm").addEventListener("submit", function(ev){
     return claimDevice(token, dev).then(function(claim){ session.isAdmin = !!(claim && (claim.is_admin===true||claim.is_admin==='true'||claim.isAdmin===true));
       btn.textContent = "ડેમો ખુલી રહ્યો છે…";
       return fetchApp(token).then(function(html){
-        if(!html || html.length < 1000 || html.indexOf("v28.61") === -1){
+        if(!html || html.length < 1000 || html.indexOf("v28.62") === -1){
           var err = new Error("Khulyu nahi. Internet check kari fari try karo.");
           err.noCooldown = true;
           throw err;
@@ -342,7 +351,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v28.61 keyboard fix: service worker + manifest kadhi nakhya.
+/* v28.62 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
