@@ -1,5 +1,5 @@
 "use strict";
-/* Demo Plate Depo v28.66 — service worker KADHI nakhyo chhe.
+/* Demo Plate Depo v28.67 — service worker KADHI nakhyo chhe.
    Aa file fakt juna phone par rahelo juno SW ane eno cache saaf
    karva mate chhe. Navo cache thato nathi, fetch pakdatu nathi.
    Shell have aa file register kartu nathi; juno SW update check ma
