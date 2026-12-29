@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co https://cdn.jsdelivr.net; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src blob: https://cdn.jsdelivr.net; manifest-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://szreaxwwbslcftntdont.supabase.co https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src blob:; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#123a7d">
+<meta name="theme-color" content="#0b4a4f">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>Demo Plate Depo</title>
@@ -49,7 +49,7 @@
   small{font-size:11px;font-weight:700;opacity:1;color:#3d4457}
   .card{border-top:6px solid #2563eb}
 
-  /* v29.3 lock overlap/crop fix */
+  /* v30.1 lock overlap/crop fix */
   .card{box-sizing:border-box;overflow:hidden}
   h1{overflow-wrap:break-word}
   .member,.sub{overflow-wrap:break-word}
@@ -68,7 +68,7 @@
   button:disabled{opacity:1!important;filter:saturate(.72) brightness(.96)}
   button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
 
-  /* v29.3 lock colour highlight */
+  /* v30.1 lock colour highlight */
   .card{border-top:6px solid #2563eb;box-shadow:0 14px 36px rgba(22,35,63,.18)}
   .member{display:inline-block;background:#e3ecff;color:#1e40af;border:1.5px solid #b8ccf7;
     border-radius:999px;padding:3px 14px}
@@ -157,20 +157,20 @@ a{color:#7dd3fc!important}.logo{background:linear-gradient(135deg,#22c55e,#0ea5e
 </style>
 <style id="v291">body{background:#051713!important;color:#f4fff9!important}.lock-card,.card{background:linear-gradient(180deg,#0f3a32,#07231e)!important;color:#fff!important;border:1px solid #1e5c4e!important}button,.unlock{background:linear-gradient(135deg,#1fe07a,#00b35c)!important;color:#04301f!important;font-weight:900}input{background:#06231e!important;color:#fff!important;border:1.5px solid #2a7a64!important}</style><style id="v293-shell">body{background:#051713!important;color:#f4fff9!important}.lock-card,.card{background:linear-gradient(180deg,#0f3a32,#07231e)!important;color:#fff!important;border:1px solid #1e5c4e!important}.lock-card *{color:#fff!important}.logo{background:linear-gradient(135deg,#1fe07a,#00b35c)!important;color:#04301f!important;border:3px solid #a7f3c9!important}input{background:#06231e!important;color:#fff!important;border:1.5px solid #2a7a64!important}.member,.sub{color:#b7d9cd!important}</style>
 <style id="navy-lock">
-/* Password screen: app jevo sado navy look. Rang badlva hoy to fakt aa block. */
+/* Password screen: app jevo teal look. Rang badlva hoy to fakt aa block. */
 @media screen{
-  html,html body{background:#eef1f6!important;color:#16233f!important}
-  html body #lockForm.card{margin:0 auto!important;padding:24px 20px 20px!important;border-radius:22px!important;background:#fff!important;color:#16233f!important;border:1px solid #d5dbe6!important;border-top:5px solid #1e2d4f!important;box-shadow:0 8px 24px rgba(22,35,63,.12)!important}
-  html body #lockForm .logo{background:#1e2d4f!important;color:#fff!important;border:4px solid #d5dbe6!important}
-  html body #lockForm h1,html body #lockForm label{color:#1e2d4f!important}
-  html body #lockForm .member{background:#1e2d4f!important;color:#fff!important;border:none!important}
-  html body #lockForm .sub{color:#44526b!important}
-  html body #lockForm .sub b{background:transparent!important;color:#1e2d4f!important;padding:0!important}
-  html body #lockForm input{background:#fff!important;color:#16233f!important;border:1.5px solid #8a97ad!important}
-  html body #lockForm input::placeholder{color:#52607a!important;opacity:1!important}
-  html body #lockForm input:focus{border-color:#1e2d4f!important;outline:3px solid #d5dbe6!important;box-shadow:none!important}
-  html body #lockForm button.unlock{background:#1e2d4f!important;color:#fff!important;border:none!important;box-shadow:none!important}
-  html body #lockForm button.show,html body #lockForm button.refresh{background:#44526b!important;color:#fff!important;border:none!important;box-shadow:none!important}
+  html,html body{background:#f6f5ef!important;color:#14302f!important}
+  html body #lockForm.card{margin:0 auto!important;padding:24px 20px 20px!important;border-radius:22px!important;background:#fff!important;color:#14302f!important;border:1px solid #cfe3de!important;border-top:5px solid #0b4a4f!important;box-shadow:0 8px 24px rgba(22,35,63,.12)!important}
+  html body #lockForm .logo{background:#0b4a4f!important;color:#fff!important;border:4px solid #cfe3de!important}
+  html body #lockForm h1,html body #lockForm label{color:#0b4a4f!important}
+  html body #lockForm .member{background:#0b4a4f!important;color:#fff!important;border:none!important}
+  html body #lockForm .sub{color:#3f5c5a!important}
+  html body #lockForm .sub b{background:transparent!important;color:#0b4a4f!important;padding:0!important}
+  html body #lockForm input{background:#fff!important;color:#14302f!important;border:1.5px solid #7d9a96!important}
+  html body #lockForm input::placeholder{color:#4c6562!important;opacity:1!important}
+  html body #lockForm input:focus{border-color:#0b4a4f!important;outline:3px solid #cfe3de!important;box-shadow:none!important}
+  html body #lockForm button.unlock{background:#0b4a4f!important;color:#fff!important;border:none!important;box-shadow:none!important}
+  html body #lockForm button.show,html body #lockForm button.refresh{background:#3f5c5a!important;color:#fff!important;border:none!important;box-shadow:none!important}
   html body #lockForm .error{min-height:0!important;padding:7px 12px!important;width:fit-content!important;margin:0 auto 10px!important;background:#fdecea!important;color:#862525!important;border:1.5px solid #e3aaa5!important}
 }
 </style>
@@ -191,11 +191,13 @@ a{color:#7dd3fc!important}.logo{background:linear-gradient(135deg,#22c55e,#0ea5e
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v29.3</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v30.1</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
 "use strict";
+/* Biji website aa page ne frame ma na kholi shake (clickjacking). */
+if(window.top !== window.self){ document.documentElement.textContent = ""; throw new Error("framed"); }
 var SUPABASE_URL = "https://szreaxwwbslcftntdont.supabase.co";
 var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_F80JuDemePKuoCFEVAI_eA_AdrOSdoJ";
 var MEMBER_EMAIL = "demomembers@ngplatedepo.local";
@@ -226,8 +228,8 @@ function newDeviceId(){
   try{
     if(window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
   }catch(e){}
-  return "dev-" + Date.now().toString(36) + "-" +
-    Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+  var r = new Uint8Array(16); window.crypto.getRandomValues(r);
+  return "dev-" + Array.prototype.map.call(r, function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
 }
 var fallbackDeviceId = "";
 function deviceId(){
@@ -505,7 +507,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v29.3 keyboard fix: service worker + manifest kadhi nakhya.
+/* v30.1 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
