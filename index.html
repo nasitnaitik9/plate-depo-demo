@@ -49,7 +49,7 @@
   small{font-size:11px;font-weight:700;opacity:1;color:#3d4457}
   .card{border-top:6px solid #2563eb}
 
-  /* v29.1 lock overlap/crop fix */
+  /* v29.2 lock overlap/crop fix */
   .card{box-sizing:border-box;overflow:hidden}
   h1{overflow-wrap:break-word}
   .member,.sub{overflow-wrap:break-word}
@@ -68,7 +68,7 @@
   button:disabled{opacity:1!important;filter:saturate(.72) brightness(.96)}
   button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
 
-  /* v29.1 lock colour highlight */
+  /* v29.2 lock colour highlight */
   .card{border-top:6px solid #2563eb;box-shadow:0 14px 36px rgba(22,35,63,.18)}
   .member{display:inline-block;background:#e3ecff;color:#1e40af;border:1.5px solid #b8ccf7;
     border-radius:999px;padding:3px 14px}
@@ -172,7 +172,7 @@ a{color:#7dd3fc!important}.logo{background:linear-gradient(135deg,#22c55e,#0ea5e
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v29.1</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v29.2</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -342,9 +342,9 @@ function fetchApp(token){
 function fetchAppRetry(token,tries){
   tries=tries||0;
   return fetchApp(token).then(function(html){
-    var m=html && html.match(/v(28|29)\.(\d+)/);
-    var ok = html && html.length>1000 && /PLATE DEPO/i.test(html) && m;
-    if(ok && (Number(m[1])>28 || (Number(m[1])===28 && Number(m[2])>=65))) return html;
+    var m=html && html.match(/v28\.(\d+)/);
+    var ok = html && html.length>1000 && /DEMO PLATE DEPO/i.test(html) && m;
+    if(ok && Number(m[1])>=65) return html;
     if(tries<3) return waitMs(1000*(tries+1)).then(function(){ return fetchAppRetry(token,tries+1); });
     if(ok) return html; /* version mismatch hoy to pan kholo, lockout nahi */
     throw failError("Navu update haji ready nathi. Refresh dabavi fari try karo.");
@@ -486,7 +486,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v29.1 keyboard fix: service worker + manifest kadhi nakhya.
+/* v29.2 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
