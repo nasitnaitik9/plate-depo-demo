@@ -49,7 +49,7 @@
   small{font-size:11px;font-weight:700;opacity:1;color:#3d4457}
   .card{border-top:6px solid #2563eb}
 
-  /* v29.2 lock overlap/crop fix */
+  /* v29.3 lock overlap/crop fix */
   .card{box-sizing:border-box;overflow:hidden}
   h1{overflow-wrap:break-word}
   .member,.sub{overflow-wrap:break-word}
@@ -68,7 +68,7 @@
   button:disabled{opacity:1!important;filter:saturate(.72) brightness(.96)}
   button:focus-visible,input:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
 
-  /* v29.2 lock colour highlight */
+  /* v29.3 lock colour highlight */
   .card{border-top:6px solid #2563eb;box-shadow:0 14px 36px rgba(22,35,63,.18)}
   .member{display:inline-block;background:#e3ecff;color:#1e40af;border:1.5px solid #b8ccf7;
     border-radius:999px;padding:3px 14px}
@@ -155,7 +155,8 @@ a{color:#7dd3fc!important}.logo{background:linear-gradient(135deg,#22c55e,#0ea5e
 }
 @media print{body{background:#fff!important;color:#000!important}.card{background:#fff!important;color:#000!important;box-shadow:none!important}}
 </style>
-<style id="v291">body{background:#051713!important;color:#f4fff9!important}.lock-card,.card{background:linear-gradient(180deg,#0f3a32,#07231e)!important;color:#fff!important;border:1px solid #1e5c4e!important}button,.unlock{background:linear-gradient(135deg,#1fe07a,#00b35c)!important;color:#04301f!important;font-weight:900}input{background:#06231e!important;color:#fff!important;border:1.5px solid #2a7a64!important}</style></head>
+<style id="v291">body{background:#051713!important;color:#f4fff9!important}.lock-card,.card{background:linear-gradient(180deg,#0f3a32,#07231e)!important;color:#fff!important;border:1px solid #1e5c4e!important}button,.unlock{background:linear-gradient(135deg,#1fe07a,#00b35c)!important;color:#04301f!important;font-weight:900}input{background:#06231e!important;color:#fff!important;border:1.5px solid #2a7a64!important}</style><style id="v293-shell">body{background:#051713!important;color:#f4fff9!important}.lock-card,.card{background:linear-gradient(180deg,#0f3a32,#07231e)!important;color:#fff!important;border:1px solid #1e5c4e!important}.lock-card *{color:#fff!important}.logo{background:linear-gradient(135deg,#1fe07a,#00b35c)!important;color:#04301f!important;border:3px solid #a7f3c9!important}input{background:#06231e!important;color:#fff!important;border:1.5px solid #2a7a64!important}.member,.sub{color:#b7d9cd!important}</style>
+</head>
 <body>
 <form class="card" id="lockForm" autocomplete="off">
   <div class="logo" aria-hidden="true">D</div>
@@ -172,7 +173,7 @@ a{color:#7dd3fc!important}.logo{background:linear-gradient(135deg,#22c55e,#0ea5e
   </div>
   <button class="unlock" type="submit" id="lockBtn">Unlock · Kholo</button>
   <button class="refresh" type="button" id="refreshBtn">↻ Refresh</button>
-  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v29.2</b></p>
+  <p class="sub" style="margin:10px 0 0;font-size:12px">Version <b>v29.3</b></p>
   <p class="sub" style="margin:8px 0 0;font-size:13px">📲 Home Screen: Safari ma <b>Share → Add to Home Screen</b></p>
 </form>
 <script>
@@ -486,7 +487,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v29.2 keyboard fix: service worker + manifest kadhi nakhya.
+/* v29.3 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
