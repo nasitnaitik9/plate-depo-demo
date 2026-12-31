@@ -20,8 +20,7 @@ html,body{background:#f4f5f8}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#16191f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
   padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .card{width:min(400px,100%);background:#fff;border:1px solid #e3e6ec;border-radius:16px;padding:24px;overflow-wrap:break-word}
-.logo{width:40px;height:40px;margin:0 0 16px;border-radius:8px;background:#0b4a4f;color:#fff;font-size:18px;font-weight:700;line-height:40px;text-align:center}
-h1{margin:0;font-size:22px;font-weight:700;line-height:1.25}
+.logo{display:block;width:72px;height:72px;margin:0 0 16px;border-radius:14px;object-fit:cover}h1{margin:0;font-size:22px;font-weight:700;line-height:1.25}
 .member{margin:4px 0 0;color:#555d6b;font-size:14px}
 .sub{margin:0;color:#555d6b;font-size:14px;line-height:1.45}
 .member + .sub{margin:2px 0 24px}
@@ -74,7 +73,7 @@ html:has(#lgBox){overflow-y:hidden}
 </head>
 <body>
 <form class="card" id="lockForm" autocomplete="off">
-  <div class="logo" aria-hidden="true">B</div>
+  <img class="logo" src="icon-192.png" alt="Building Materials B logo" width="72" height="72">
   <h1>BUILDING MATERIALS</h1>
   <div class="member">Member Login</div>
   <p class="sub">Password nakho, software khulse.</p>
@@ -90,7 +89,7 @@ html:has(#lgBox){overflow-y:hidden}
   <button class="refresh" type="button" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Refresh</button>
   <div class="foot">
     <p class="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span>Home Screen: Safari ma <b>Share</b>, pachhi <b>Add to Home Screen</b></span></p>
-    <p class="sub">Version v31.6</p>
+    <p class="sub">Version v31.7</p>
     <div class="lk-ln"><button type="button" data-lg="privacy">Privacy Policy</button><button type="button" data-lg="about">About</button></div>
   </div>
 </form>
