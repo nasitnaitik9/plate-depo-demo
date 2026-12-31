@@ -9,9 +9,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://szreaxwwbslcftntdont.supabase.co https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src blob:; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b4a4f">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Demo Plate Depo</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<title>Building Materials</title>
 <link rel="preconnect" href="https://szreaxwwbslcftntdont.supabase.co" crossorigin>
 <style id="v306-lock">
 /* Password screen. Neutral + ek dark accent. Card 16, button / khanu 8. */
@@ -50,8 +50,8 @@ svg{width:18px;height:18px;flex:0 0 18px}
 </head>
 <body>
 <form class="card" id="lockForm" autocomplete="off">
-  <div class="logo" aria-hidden="true">D</div>
-  <h1>DEMO PLATE DEPO</h1>
+  <div class="logo" aria-hidden="true">B</div>
+  <h1>BUILDING MATERIALS</h1>
   <div class="member">Member Login</div>
   <p class="sub">Password nakho, software khulse.</p>
   <p class="error" id="lockError" role="alert" aria-live="polite" hidden></p>
@@ -66,7 +66,7 @@ svg{width:18px;height:18px;flex:0 0 18px}
   <button class="refresh" type="button" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Refresh</button>
   <div class="foot">
     <p class="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span>Home Screen: Safari ma <b>Share</b>, pachhi <b>Add to Home Screen</b></span></p>
-    <p class="sub">Version v31.4</p>
+    <p class="sub">Version v31.5</p>
   </div>
 </form>
 <script>
@@ -241,7 +241,7 @@ function fetchAppRetry(token,tries){
   tries=tries||0;
   return fetchApp(token).then(function(html){
     var m=html && html.match(/v(\d+)\.(\d+)/);
-    var ok = html && html.length>1000 && /PLATE DEPO/i.test(html) && m;
+    var ok = html && html.length>1000 && /BUILDING MATERIALS|PLATE DEPO/i.test(html) && m;
     if(ok && (Number(m[1])>28 || (Number(m[1])===28 && Number(m[2])>=65))) return html;
     if(tries<3) return waitMs(1000*(tries+1)).then(function(){ return fetchAppRetry(token,tries+1); });
     if(ok) return html; /* version mismatch hoy to pan kholo, lockout nahi */
@@ -384,7 +384,7 @@ $("lockForm").addEventListener("submit", function(ev){
 </script>
 <script>
 "use strict";
-/* v31.4 keyboard fix: service worker + manifest kadhi nakhya.
+/* v31.5 keyboard fix: service worker + manifest kadhi nakhya.
    Lock fakt simple page chhe — Home Screen icon Safari jevu khulse.
    Juna phone par juno SW/cache hoy to ahi saaf thai jashe;
    navo SW register thato nathi. Reload pan thatu nathi. */
