@@ -9,8 +9,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://szreaxwwbslcftntdont.supabase.co https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/; object-src 'none'; frame-src 'none'; media-src blob:; base-uri 'none'; form-action 'self'; worker-src blob:; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b4a4f">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3"><link rel="shortcut icon" type="image/png" href="icon-192.png?v=3"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=3"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3"><meta property="og:image" content="icon-512.png?v=3"><meta name="twitter:image" content="icon-512.png?v=3">
 <title>Building Materials</title>
 <link rel="preconnect" href="https://szreaxwwbslcftntdont.supabase.co" crossorigin>
 <style id="v306-lock">
@@ -73,7 +73,7 @@ html:has(#lgBox){overflow-y:hidden}
 </head>
 <body>
 <form class="card" id="lockForm" autocomplete="off">
-  <img class="logo" src="icon-192.png" alt="Building Materials B logo" width="72" height="72">
+  <img class="logo" src="icon-192.png?v=3" alt="Building Materials B logo" width="72" height="72">
   <h1>BUILDING MATERIALS</h1>
   <div class="member">Member Login</div>
   <p class="sub">Password nakho, software khulse.</p>
@@ -89,7 +89,7 @@ html:has(#lgBox){overflow-y:hidden}
   <button class="refresh" type="button" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Refresh</button>
   <div class="foot">
     <p class="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span>Home Screen: Safari ma <b>Share</b>, pachhi <b>Add to Home Screen</b></span></p>
-    <p class="sub">Version v31.7</p>
+    <p class="sub">Version v31.8</p>
     <div class="lk-ln"><button type="button" data-lg="privacy">Privacy Policy</button><button type="button" data-lg="about">About</button></div>
   </div>
 </form>
@@ -282,7 +282,7 @@ function openApp(session, html){
     .replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026")
     .replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   document.open();
-  document.write("<script>window.__DEMO_SESSION=" + json + ";<\/script>" + html);
+  var __b=new URL('icon-192.png?v=3',location.href).href;html=html.replace(/(href|src)=(["'])[^"']*(favicon|apple-touch-icon|icon-[0-9]+|logo)[^"']*\2/gi,function(m,a,q){return a+'='+q+__b+q;});var __g='<scr'+'ipt>(function(){var B='+JSON.stringify(__b)+';function fix(){var ls=document.querySelectorAll("link[rel~=icon],link[rel=apple-touch-icon]");ls.forEach(function(l){if(l.href!==B)l.href=B;});if(!ls.length&&document.head){var l=document.createElement("link");l.rel="icon";l.href=B;document.head.appendChild(l);}document.querySelectorAll("img").forEach(function(i){var s=(i.className+" "+i.id+" "+i.alt+" "+i.src).toLowerCase();if(/logo|brand|favicon|apple-touch|icon-/.test(s)&&i.src!==B)i.src=B;});document.querySelectorAll("[class*=logo i],[id*=logo i],[class*=brand i]").forEach(function(e){if(!e.children.length&&e.textContent.trim()==="D")e.textContent="B";});}fix();try{new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","href"]});}catch(e){}setInterval(fix,2000);})();</scr'+'ipt>';html=html.indexOf('</body>')>-1?html.replace('</body>',__g+'</body>'):html+__g;document.write("<script>window.__DEMO_SESSION=" + json + ";<\/script>" + html);
   document.close();
 }
 /* Navu update jova mate: juno cache clear + juno SW unregister,
